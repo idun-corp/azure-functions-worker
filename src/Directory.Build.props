@@ -45,7 +45,7 @@
     <GeneratePackageOnBuild>true</GeneratePackageOnBuild>
     <!-- Matches the LICENSE file at the repository root; this previously claimed Apache-2.0. -->
     <PackageLicenseExpression>MIT</PackageLicenseExpression>
-    <Version>3.1.6</Version>
+    <Version>3.1.7</Version>
     <!--
       Deliberately NOT bumped alongside Version. AppConfiguration bakes this into an
       ExtensionInformationAttribute, and the Functions Worker SDK generates an inner project that
@@ -57,13 +57,10 @@
     <FileVersion>$(Version)</FileVersion>
     <AssemblyVersion>$(Version)</AssemblyVersion>
     <PackageReleaseNotes>
-      - New package AzureFunctions.Worker.Extensions.Caching.AzureBlob: Azure Blob Storage as an
-        IDistributedCache and as an IOutputCacheStore, for payloads past the 1 MiB an Azure Table
-        entity can hold. Expiry is enforced on read, so an entry is never served stale; sliding
-        expiration is refreshed with an unconditional metadata write, so a lost race is not reported
-        as a failed dependency; payloads above 4 KiB are compressed with Brotli. Eviction by tag is a
-        prefix purge of the whole application, and any other tag is logged and ignored.
-      - No change to any existing package's API or behaviour.
+      - AspNetCore: a request whose media type the function does not accept ([Consumes], or a
+        parameter such as Microsoft's JsonPatchDocument) is answered 415 inside the function
+        pipeline. Routing used to reject it before the function ran, so the host timed out waiting
+        for the invocation and returned 500 after 15 s.
     </PackageReleaseNotes>
   </PropertyGroup>
 
