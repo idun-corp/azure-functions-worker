@@ -36,11 +36,10 @@ jobs:
     steps:
       - uses: actions/checkout@v7
 
-      # Both TFMs are installed explicitly: there is no global.json, so nothing else pins the SDK.
+      # Installed explicitly: there is no global.json, so nothing else pins the SDK.
       - uses: actions/setup-dotnet@v5
         with:
           dotnet-version: |
-            8.x
             10.x
 
       - name: Cache NuGet packages

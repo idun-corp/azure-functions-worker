@@ -1,6 +1,8 @@
 ﻿<Project Sdk="Microsoft.NET.Sdk">
 
   <PropertyGroup>
+    <!-- Loaded by the Functions host, whose generated extensions project targets net8.0. -->
+    <TargetFrameworks>net8.0;net10.0</TargetFrameworks>
     <PackageId>AzureFunctions.Worker.Extensions.AppConfiguration.Host</PackageId>
     <Description>Azure App Configuration provider for Azure Functions WebJobs SDK host with managed identity support.</Description>
     <PackageReadmeFile>readme.md</PackageReadmeFile>
@@ -16,6 +18,8 @@
   <ItemGroup>
     <PackageReference Include="Microsoft.Azure.WebJobs" Version="3.0.48" />
     <PackageReference Include="Microsoft.Extensions.Configuration.AzureAppConfiguration" Version="8.6.1" />
+    <!-- GHSA-jhxf-6qff-p2jg: dependencies still bring System.Text.Json 10.0.0-10.0.15 on net8.0, where it is not in the framework -->
+    <PackageReference Include="System.Text.Json" Version="10.0.16" Condition="'$(TargetFramework)' == 'net8.0'" />
   </ItemGroup>
 
 </Project>
