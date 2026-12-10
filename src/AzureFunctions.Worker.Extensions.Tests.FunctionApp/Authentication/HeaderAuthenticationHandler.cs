@@ -8,6 +8,9 @@ namespace AzureFunctions.Worker.Extensions.Tests.FunctionApp.Authentication;
 /// Deterministic authentication scheme for tests: a request is authenticated when it carries
 /// the "X-Test-Auth: valid" header; anything else produces the default 401 challenge.
 /// </summary>
+/// <param name="options">Scheme options</param>
+/// <param name="logger">Logger factory</param>
+/// <param name="encoder">URL encoder</param>
 public class HeaderAuthenticationHandler(
     IOptionsMonitor<AuthenticationSchemeOptions> options,
     ILoggerFactory logger,
