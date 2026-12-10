@@ -1,6 +1,7 @@
 ﻿using System.Collections.ObjectModel;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Http;
+using Microsoft.AspNetCore.Http.Metadata;
 using Microsoft.AspNetCore.Routing;
 using Microsoft.Extensions.FileProviders;
 using Microsoft.Extensions.Primitives;
@@ -58,7 +59,8 @@ internal class AspNetCoreFunctionEndpointDataSource(
 
                 foreach (var item in endpoint.Metadata.Union(metadata?.AsEnumerable() ?? Enumerable.Empty<object>()))
                 {
-                    builder.Metadata.Add(item);
+                    // routing would answer an unaccepted media type itself, never running the function the host waits on
+                    builder.Metadata.Add(item is IAcceptsMetadata accepts ? new FunctionAcceptsMetadata(accepts) : item);
                 }
 
                 return builder.Build();

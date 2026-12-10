@@ -1,4 +1,4 @@
-using System.Net;
+﻿using System.Net;
 using AzureFunctions.TestFramework.Core;
 using AzureFunctions.TestFramework.Http;
 using AzureFunctions.Worker.Extensions.Tests.FunctionApp.Authentication;
@@ -85,5 +85,32 @@ public sealed class AspNetCoreIntegrationMiddlewareTests : IAsyncLifetime
 
         Assert.Equal(HttpStatusCode.OK, response.StatusCode);
         Assert.Contains("ok", await response.Content.ReadAsStringAsync());
+    }
+
+    /// <summary>
+    /// A media type the endpoint does not accept is answered 415 by the function pipeline;
+    /// left to routing it never reached the function and the host timed out with a 500.
+    /// </summary>
+    [Fact]
+    public async Task UnacceptedContentType_Returns415()
+    {
+        var response = await this.client.PostAsync(
+            "/api/consumes/json",
+            new StringContent("""{ "name": "x" }""", System.Text.Encoding.UTF8, "text/plain"));
+
+        Assert.Equal(HttpStatusCode.UnsupportedMediaType, response.StatusCode);
+    }
+
+    /// <summary>
+    /// An accepted media type still binds and runs the function.
+    /// </summary>
+    [Fact]
+    public async Task AcceptedContentType_RunsFunction()
+    {
+        var response = await this.client.PostAsync(
+            "/api/consumes/json",
+            new StringContent("""{ "name": "x" }""", System.Text.Encoding.UTF8, "application/json"));
+
+        Assert.Equal(HttpStatusCode.OK, response.StatusCode);
     }
 }

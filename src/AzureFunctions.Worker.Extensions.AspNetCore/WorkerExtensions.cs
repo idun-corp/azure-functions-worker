@@ -105,6 +105,9 @@ public static class WorkerExtensions
 
             applicationBuilder(app);
 
+            // after authentication, so an anonymous caller still gets 401 rather than 415
+            app.Use(AspNetCoreAcceptsMiddleware.InvokeAsync);
+
             // validate model state at the end of aspnet core pipeline
             app.Use((HttpContext httpContext, RequestDelegate next) => httpContext.RequestServices
                 .GetRequiredService<AspNetCoreModelStateValidationMiddleware>()
