@@ -46,6 +46,12 @@
         "resolved": "1.2.0.556",
         "contentHash": "zvn9Mqs/ox/83cpYPignI8hJEM2A93s2HkHs8HYMOAQW0PkampyoErAiIyKxgTLqbbad29HX/shv/6LGSjPJNQ=="
       },
+      "System.Text.Json": {
+        "type": "Direct",
+        "requested": "[10.0.16, )",
+        "resolved": "10.0.16",
+        "contentHash": "z6dXhGH77lAOQXKUUmYMlAWXsLAnORVqAMRzrQ8ZluLGw9wVar2UY54GIlvf+Bw8U0ZsjH0pAq1B+SPoguDHJg=="
+      },
       "Azure.Core": {
         "type": "Transitive",
         "resolved": "1.51.1",
@@ -721,7 +727,7 @@
       "azurefunctions.worker.extensions.durabletask.client": {
         "type": "Project",
         "dependencies": {
-          "DurableTask.Client.AzureStorage": "[3.1.3, )",
+          "DurableTask.Client.AzureStorage": "[3.1.7, )",
           "Microsoft.Azure.Functions.Worker": "[2.51.0, )",
           "Microsoft.Azure.Functions.Worker.Extensions.Abstractions": "[1.3.0, )"
         }
@@ -729,7 +735,7 @@
       "azurefunctions.worker.extensions.swashbuckle": {
         "type": "Project",
         "dependencies": {
-          "AzureFunctions.Worker.Extensions.AspNetCore": "[3.1.3, )",
+          "AzureFunctions.Worker.Extensions.AspNetCore": "[3.1.7, )",
           "Swashbuckle.AspNetCore": "[10.2.3, )",
           "Swashbuckle.AspNetCore.Annotations": "[10.2.3, )"
         }
@@ -786,6 +792,16 @@
         "requested": "[1.2.0.556, )",
         "resolved": "1.2.0.556",
         "contentHash": "zvn9Mqs/ox/83cpYPignI8hJEM2A93s2HkHs8HYMOAQW0PkampyoErAiIyKxgTLqbbad29HX/shv/6LGSjPJNQ=="
+      },
+      "System.Text.Json": {
+        "type": "Direct",
+        "requested": "[10.0.16, )",
+        "resolved": "10.0.16",
+        "contentHash": "z6dXhGH77lAOQXKUUmYMlAWXsLAnORVqAMRzrQ8ZluLGw9wVar2UY54GIlvf+Bw8U0ZsjH0pAq1B+SPoguDHJg==",
+        "dependencies": {
+          "System.IO.Pipelines": "10.0.16",
+          "System.Text.Encodings.Web": "10.0.16"
+        }
       },
       "Azure.Core": {
         "type": "Transitive",
@@ -1663,8 +1679,8 @@
       },
       "System.IO.Pipelines": {
         "type": "Transitive",
-        "resolved": "10.0.1",
-        "contentHash": "26LbFXHKd7PmRnWlkjnYgmjd5B6HYVG+1MpTO25BdxTJnx6D0O16JPAC/S4YBqjtt4YpfGj1QO/Ss6SPMGEGQw=="
+        "resolved": "10.0.16",
+        "contentHash": "BLzjlRMGs7R3lNV763TRdjLn1kCJwfhXx8fguyb9h+qF5xBAH8AEDE+6q2I88szqpOK4KTyNOhwjE8yUCoS+Iw=="
       },
       "System.Linq.Async": {
         "type": "Transitive",
@@ -1754,17 +1770,8 @@
       },
       "System.Text.Encodings.Web": {
         "type": "Transitive",
-        "resolved": "10.0.1",
-        "contentHash": "cVAka0o1rJJ5/De0pjNs7jcaZk5hUGf1HGzUyVmE2MEB1Vf0h/8qsWxImk1zjitCbeD2Avaq2P2+usdvqgbeVQ=="
-      },
-      "System.Text.Json": {
-        "type": "Transitive",
-        "resolved": "10.0.1",
-        "contentHash": "EsgwDgU1PFqhrFA9l5n+RBu76wFhNGCEwu8ITrBNhjPP3MxLyklroU5GIF8o6JYpYg6T4KD/VICfMdgPAvNp5g==",
-        "dependencies": {
-          "System.IO.Pipelines": "10.0.1",
-          "System.Text.Encodings.Web": "10.0.1"
-        }
+        "resolved": "10.0.16",
+        "contentHash": "PgJZu3Gxl8eZu89G3dNHMWe5oxMxyj4k+K+tv4pTLj4CWVaKQS0xbv4aBgm0Z5TdHf1u6Ma/IGCWkdXrWWfbEQ=="
       },
       "System.Windows.Extensions": {
         "type": "Transitive",
@@ -1786,7 +1793,8 @@
         "dependencies": {
           "Microsoft.ApplicationInsights.WorkerService": "[2.23.0, )",
           "Microsoft.Azure.Functions.Worker": "[2.51.0, )",
-          "Microsoft.Azure.Functions.Worker.ApplicationInsights": "[2.50.0, )"
+          "Microsoft.Azure.Functions.Worker.ApplicationInsights": "[2.50.0, )",
+          "System.Text.Json": "[10.0.16, )"
         }
       },
       "azurefunctions.worker.extensions.aspnetcore": {
@@ -1804,21 +1812,23 @@
       "azurefunctions.worker.extensions.durabletask": {
         "type": "Project",
         "dependencies": {
-          "Microsoft.Azure.Functions.Worker.Extensions.DurableTask": "[1.16.2, )"
+          "Microsoft.Azure.Functions.Worker.Extensions.DurableTask": "[1.16.2, )",
+          "System.Text.Json": "[10.0.16, )"
         }
       },
       "azurefunctions.worker.extensions.durabletask.client": {
         "type": "Project",
         "dependencies": {
-          "DurableTask.Client.AzureStorage": "[3.1.3, )",
+          "DurableTask.Client.AzureStorage": "[3.1.7, )",
           "Microsoft.Azure.Functions.Worker": "[2.51.0, )",
-          "Microsoft.Azure.Functions.Worker.Extensions.Abstractions": "[1.3.0, )"
+          "Microsoft.Azure.Functions.Worker.Extensions.Abstractions": "[1.3.0, )",
+          "System.Text.Json": "[10.0.16, )"
         }
       },
       "azurefunctions.worker.extensions.swashbuckle": {
         "type": "Project",
         "dependencies": {
-          "AzureFunctions.Worker.Extensions.AspNetCore": "[3.1.3, )",
+          "AzureFunctions.Worker.Extensions.AspNetCore": "[3.1.7, )",
           "Swashbuckle.AspNetCore": "[10.2.3, )",
           "Swashbuckle.AspNetCore.Annotations": "[10.2.3, )"
         }
@@ -1827,7 +1837,8 @@
         "type": "Project",
         "dependencies": {
           "Azure.Identity": "[1.19.0, )",
-          "Microsoft.Azure.DurableTask.AzureStorage": "[2.8.2, )"
+          "Microsoft.Azure.DurableTask.AzureStorage": "[2.8.2, )",
+          "System.Text.Json": "[10.0.16, )"
         }
       }
     }
