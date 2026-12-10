@@ -60,7 +60,9 @@
       - AspNetCore: a request whose media type the function does not accept ([Consumes], or a
         parameter such as Microsoft's JsonPatchDocument) is answered 415 inside the function
         pipeline. Routing used to reject it before the function ran, so the host timed out waiting
-        for the invocation and returned 500 after 15 s.
+        for the invocation and returned 500 after 15 s. A rejected PATCH carries Accept-Patch with the
+        accepted patch formats (RFC 5789).
+      - System.Text.Json pinned to 10.0.16 for GHSA-jhxf-6qff-p2jg.
     </PackageReleaseNotes>
   </PropertyGroup>
 

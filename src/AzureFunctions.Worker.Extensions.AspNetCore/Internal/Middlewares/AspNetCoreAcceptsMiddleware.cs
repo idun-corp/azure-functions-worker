@@ -19,6 +19,12 @@ internal static class AspNetCoreAcceptsMiddleware
 
         httpContext.Response.StatusCode = StatusCodes.Status415UnsupportedMediaType;
 
+        // RFC 5789 2.2: a rejected PATCH names the patch formats the resource takes
+        if (HttpMethods.IsPatch(httpContext.Request.Method))
+        {
+            httpContext.Response.Headers["Accept-Patch"] = string.Join(", ", accepts.ContentTypes);
+        }
+
         return Task.CompletedTask;
     }
 

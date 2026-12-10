@@ -102,6 +102,20 @@ public sealed class AspNetCoreIntegrationMiddlewareTests : IAsyncLifetime
     }
 
     /// <summary>
+    /// A rejected PATCH names the accepted patch formats in Accept-Patch (RFC 5789).
+    /// </summary>
+    [Fact]
+    public async Task UnacceptedPatch_Returns415WithAcceptPatch()
+    {
+        var response = await this.client.PatchAsync(
+            "/api/consumes/json-patch",
+            new StringContent("""{ "name": "x" }""", System.Text.Encoding.UTF8, "application/merge-patch+json"));
+
+        Assert.Equal(HttpStatusCode.UnsupportedMediaType, response.StatusCode);
+        Assert.Equal("application/json-patch+json", Assert.Single(response.Headers.GetValues("Accept-Patch")));
+    }
+
+    /// <summary>
     /// An accepted media type still binds and runs the function.
     /// </summary>
     [Fact]

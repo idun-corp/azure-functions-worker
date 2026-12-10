@@ -18,5 +18,14 @@ public class ContentTypeFunctions
         return Task.FromResult<IActionResult>(new OkObjectResult(new { Status = "ok", payload }));
     }
 
+    [Function($"{nameof(ContentTypeFunctions)}-{nameof(PatchJsonPatch)}")]
+    [Consumes("application/json-patch+json")]
+    public Task<IActionResult> PatchJsonPatch(
+        [HttpTrigger("PATCH", Route = "consumes/json-patch")] HttpRequest request,
+        [FromBody] object operations)
+    {
+        return Task.FromResult<IActionResult>(new OkObjectResult(new { Status = "ok" }));
+    }
+
     public sealed record Payload(string Name);
 }

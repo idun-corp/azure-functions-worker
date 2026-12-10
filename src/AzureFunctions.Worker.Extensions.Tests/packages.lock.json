@@ -551,7 +551,7 @@
       "azurefunctions.worker.extensions.tests.functionapp": {
         "type": "Project",
         "dependencies": {
-          "AzureFunctions.Worker.Extensions.AspNetCore": "[3.1.6, )",
+          "AzureFunctions.Worker.Extensions.AspNetCore": "[3.1.7, )",
           "Microsoft.Azure.Functions.Worker.Sdk": "[2.0.7, )"
         }
       }
@@ -1328,8 +1328,8 @@
       },
       "System.IO.Pipelines": {
         "type": "Transitive",
-        "resolved": "10.0.5",
-        "contentHash": "8/ZHN/j2y1t+7McdCf1wXku2/c7wtrGLz3WQabIoPuLAn3bHDWT6YOJYreJq8sCMPSo6c8iVYXUdLlFGX5PEqw=="
+        "resolved": "10.0.16",
+        "contentHash": "BLzjlRMGs7R3lNV763TRdjLn1kCJwfhXx8fguyb9h+qF5xBAH8AEDE+6q2I88szqpOK4KTyNOhwjE8yUCoS+Iw=="
       },
       "System.Memory.Data": {
         "type": "Transitive",
@@ -1346,16 +1346,16 @@
       },
       "System.Text.Encodings.Web": {
         "type": "Transitive",
-        "resolved": "10.0.5",
-        "contentHash": "opvD/nKTzGKA7GVntZ9L823kN6IxgHQfuxY+VI9gv8VE1Y7CSKoi/QS1EYDQiA63MqtZsD7X6zkISd2ZQJohTQ=="
+        "resolved": "10.0.16",
+        "contentHash": "PgJZu3Gxl8eZu89G3dNHMWe5oxMxyj4k+K+tv4pTLj4CWVaKQS0xbv4aBgm0Z5TdHf1u6Ma/IGCWkdXrWWfbEQ=="
       },
       "System.Text.Json": {
         "type": "Transitive",
-        "resolved": "10.0.5",
-        "contentHash": "vW2zhkWziyfhoSXNf42mTWyilw+vfwBGOsODDsHSFtOIY6LCgfRVUyaAilLEL4Kc1fzhaxcep5pS0VWYPSDW0w==",
+        "resolved": "10.0.16",
+        "contentHash": "z6dXhGH77lAOQXKUUmYMlAWXsLAnORVqAMRzrQ8ZluLGw9wVar2UY54GIlvf+Bw8U0ZsjH0pAq1B+SPoguDHJg==",
         "dependencies": {
-          "System.IO.Pipelines": "10.0.5",
-          "System.Text.Encodings.Web": "10.0.5"
+          "System.IO.Pipelines": "10.0.16",
+          "System.Text.Encodings.Web": "10.0.16"
         }
       },
       "xunit.abstractions": {
@@ -1410,7 +1410,8 @@
         "type": "Project",
         "dependencies": {
           "Azure.Storage.Blobs": "[12.29.2, )",
-          "Azure.Storage.Blobs.Batch": "[12.26.1, )"
+          "Azure.Storage.Blobs.Batch": "[12.26.1, )",
+          "System.Text.Json": "[10.0.16, )"
         }
       },
       "azurefunctions.worker.extensions.caching.azuretable": {
@@ -1422,7 +1423,7 @@
       "azurefunctions.worker.extensions.tests.functionapp": {
         "type": "Project",
         "dependencies": {
-          "AzureFunctions.Worker.Extensions.AspNetCore": "[3.1.6, )",
+          "AzureFunctions.Worker.Extensions.AspNetCore": "[3.1.7, )",
           "Microsoft.Azure.Functions.Worker.Sdk": "[2.0.7, )"
         }
       }
