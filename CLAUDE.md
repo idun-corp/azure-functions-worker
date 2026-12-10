@@ -22,15 +22,22 @@ package list, which a forgotten bump does not produce.
 If a change is genuinely internal — build configuration, tests, the test host — it does not need a
 bump, because nothing packable changed. Everything else does.
 
-### Do not bump `AppConfigurationHostVersion`
+### `AppConfigurationHostVersion` needs a hand release
 
 It sits next to `<Version>` and looks like it belongs to the same release. It does not.
 `AppConfiguration` bakes it into an `ExtensionInformationAttribute`, and the Functions Worker SDK
 generates an inner project under `obj/` that restores `AppConfiguration.Host` **from the feed** at
 exactly that version. Bumping it breaks every Functions app project in this solution *before* the
-build that would publish the new Host package, so it can never self-publish. Releasing a new Host
-needs a deliberate two-step. It is currently 2.2.2 while everything else is on 3.1.x, and that is
-correct.
+build that would publish the new Host package, so CI can never self-publish it.
+
+Only bump it when the Host itself changed. Then, on one branch:
+
+1. Set `AppConfigurationHostVersion` to the new `<Version>` and commit.
+2. Pack the Host from that commit:
+   `dotnet pack src/AzureFunctions.Worker.Extensions.AppConfiguration.Host -c Release -p:ContinuousIntegrationBuild=true -o <empty dir>`
+3. Push that one package with a classic PAT that has `write:packages`:
+   `dotnet nuget push <dir>/*.nupkg --source https://nuget.pkg.github.com/idun-corp/index.json --api-key <PAT>`
+4. Open the PR. Its CI now restores the published Host; the merge build skips it as a duplicate.
 
 ## Release notes live in `PackageReleaseNotes`
 
