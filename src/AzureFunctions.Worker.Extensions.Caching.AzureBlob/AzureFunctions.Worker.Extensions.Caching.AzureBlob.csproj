@@ -13,15 +13,13 @@
   </ItemGroup>
 
   <ItemGroup>
-    <!-- GHSA-jhxf-6qff-p2jg: transitive System.Text.Json 10.0.0-10.0.15 is vulnerable; drop once dependencies carry 10.0.16 -->
-    <PackageReference Include="System.Text.Json" Version="10.0.16" />
-    <PackageReference Include="Azure.Storage.Blobs" Version="12.29.2" />
+    <PackageReference Include="Azure.Storage.Blobs" Version="12.30.2" />
     <!--
       Bulk delete only. The batch endpoint takes 256 subrequests per call, against 100 for a table
       entity-group transaction, and is the difference between one request and dozens when a prefix
       purge or an expiry sweep clears a large container.
     -->
-    <PackageReference Include="Azure.Storage.Blobs.Batch" Version="12.26.1" />
+    <PackageReference Include="Azure.Storage.Blobs.Batch" Version="12.27.2" />
   </ItemGroup>
 
   <ItemGroup>
