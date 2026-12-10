@@ -45,16 +45,14 @@
     <GeneratePackageOnBuild>true</GeneratePackageOnBuild>
     <!-- Matches the LICENSE file at the repository root; this previously claimed Apache-2.0. -->
     <PackageLicenseExpression>MIT</PackageLicenseExpression>
-    <Version>3.1.9</Version>
+    <Version>3.2.0</Version>
     <!-- AppConfiguration restores the Host from the feed at this version, so the Host is published by hand first (CLAUDE.md) -->
     <AppConfigurationHostVersion>3.1.9</AppConfigurationHostVersion>
     <FileVersion>$(Version)</FileVersion>
     <AssemblyVersion>$(Version)</AssemblyVersion>
     <PackageReleaseNotes>
-      - AppConfiguration.Host 3.1.9 (was 2.2.2), which AppConfiguration now loads: reads
-        ScriptEnvironmentVariablesConfigurationSource and can exclude workload and managed identity
-        credentials (from nazar-kuzo/azure-functions-worker 2.3.7); dependencies on their latest
-        minor/patch versions.
+      - Packages target net10.0 only; the net8.0 build is dropped because .NET 8 went out of
+        support on 2026-11-10. AppConfiguration.Host keeps net8.0, which the Functions host loads.
     </PackageReleaseNotes>
   </PropertyGroup>
 
