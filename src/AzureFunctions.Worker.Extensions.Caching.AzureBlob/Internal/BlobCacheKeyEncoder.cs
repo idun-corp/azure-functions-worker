@@ -1,4 +1,5 @@
 ﻿using System.Buffers;
+using System.Buffers.Text;
 using System.Globalization;
 using System.Security.Cryptography;
 using System.Text;
@@ -232,7 +233,6 @@ internal static class BlobCacheKeyEncoder
 
     private static string ToBase64Url(byte[] bytes)
     {
-        // Base64Url arrived in .NET 9 and this package also targets net8.0.
-        return Convert.ToBase64String(bytes).TrimEnd('=').Replace('+', '-').Replace('/', '_');
+        return Base64Url.EncodeToString(bytes);
     }
 }

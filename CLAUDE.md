@@ -56,9 +56,9 @@ from various past versions — treat those as known-stale rather than as example
 dotnet build src/AzureFunction.Worker.Extensions.slnx -c Release
 ```
 
-`GeneratePackageOnBuild` is on, so a build also packs. The solution multi-targets `net8.0;net10.0`,
-so **every diagnostic is reported twice** — once per framework. Halve the count before concluding
-anything from it.
+`GeneratePackageOnBuild` is on, so a build also packs. The solution targets `net10.0`, except
+`AppConfiguration.Host`, which also builds `net8.0` because the Functions host loads it: its
+diagnostics are reported twice, once per framework.
 
 ```bash
 dotnet test src/AzureFunction.Worker.Extensions.slnx --no-build -c Release --filter "Category!=Integration"

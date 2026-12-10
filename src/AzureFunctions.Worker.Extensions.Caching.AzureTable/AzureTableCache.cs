@@ -18,11 +18,7 @@ internal sealed class AzureTableCache(
 
     private readonly TableClient tableClient = CreateTableClient(cacheOptions.Value.ConnectionString!, cacheOptions.Value.TableName);
 
-#if NET9_0_OR_GREATER
     private readonly Lock expirationLock = new();
-#else
-    private readonly object expirationLock = new();
-#endif
 
     private DateTimeOffset? lastExpirationScan;
 
