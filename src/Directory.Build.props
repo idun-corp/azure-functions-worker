@@ -45,7 +45,7 @@
     <GeneratePackageOnBuild>true</GeneratePackageOnBuild>
     <!-- Matches the LICENSE file at the repository root; this previously claimed Apache-2.0. -->
     <PackageLicenseExpression>MIT</PackageLicenseExpression>
-    <Version>3.1.11</Version>
+    <Version>3.1.10</Version>
     <!-- Bump to Version only when the Host changed; CI packs it first because AppConfiguration restores it at this version (CLAUDE.md) -->
     <AppConfigurationHostVersion>3.1.9</AppConfigurationHostVersion>
     <FileVersion>$(Version)</FileVersion>
