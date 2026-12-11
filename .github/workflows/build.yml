@@ -55,9 +55,6 @@ jobs:
       # Restoring uses a read-only classic PAT. It has to be a classic one - GitHub Packages
       # rejects fine-grained tokens - and it is scoped to read:packages only, because nothing in
       # this job needs to write. Publishing below uses GITHUB_TOKEN instead.
-      #
-      # The restore matters here beyond the obvious: the Functions Worker SDK generates an inner
-      # project that resolves AppConfiguration.Host from the feed at its pinned version.
       - name: Authenticate package sources
         env:
           GH_PACKAGES_READ_TOKEN: ${{ secrets.GH_PACKAGES_READ_TOKEN }}
@@ -65,6 +62,13 @@ jobs:
           dotnet nuget update source github \
             --username gh-actions --password "$GH_PACKAGES_READ_TOKEN" \
             --store-password-in-clear-text --configfile "$NUGET_CONFIG"
+          dotnet nuget add source "$GITHUB_WORKSPACE/artifacts" --name artifacts --configfile "$NUGET_CONFIG"
+
+      # The Functions Worker SDK's inner project restores AppConfiguration.Host at AppConfigurationHostVersion, so it must be packed before anything builds.
+      - name: Pack AppConfiguration.Host
+        run: |
+          dotnet build src/AzureFunctions.Worker.Extensions.AppConfiguration.Host --configuration Release \
+            -p:PackageOutputPath="$GITHUB_WORKSPACE/artifacts"
 
       - name: Restore
         run: dotnet restore "$SOLUTION"

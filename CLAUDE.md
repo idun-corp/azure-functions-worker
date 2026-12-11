@@ -22,22 +22,19 @@ package list, which a forgotten bump does not produce.
 If a change is genuinely internal — build configuration, tests, the test host — it does not need a
 bump, because nothing packable changed. Everything else does.
 
-### `AppConfigurationHostVersion` needs a hand release
+### `AppConfigurationHostVersion` is packed first
 
-It sits next to `<Version>` and looks like it belongs to the same release. It does not.
-`AppConfiguration` bakes it into an `ExtensionInformationAttribute`, and the Functions Worker SDK
-generates an inner project under `obj/` that restores `AppConfiguration.Host` **from the feed** at
-exactly that version. Bumping it breaks every Functions app project in this solution *before* the
-build that would publish the new Host package, so CI can never self-publish it.
+It sits next to `<Version>` but only moves when the Host itself changed; then set it to the new
+`<Version>`. `AppConfiguration` bakes it into an `ExtensionInformationAttribute`, and the Functions
+Worker SDK generates an inner project under `obj/` that restores `AppConfiguration.Host` at exactly
+that version, using the sources and mapping in `src/NuGet.config`.
 
-Only bump it when the Host itself changed. Then, on one branch:
+So CI packs the Host into `artifacts/` before anything else builds, and adds `artifacts/` as the
+`artifacts` source, which `NuGet.config` maps to the Host alone. A new Host version therefore builds
+on the pull request before it exists on the feed, and the merge build publishes it with the rest.
 
-1. Set `AppConfigurationHostVersion` to the new `<Version>` and commit.
-2. Pack the Host from that commit:
-   `dotnet pack src/AzureFunctions.Worker.Extensions.AppConfiguration.Host -c Release -p:ContinuousIntegrationBuild=true -o <empty dir>`
-3. Push that one package with a classic PAT that has `write:packages`:
-   `dotnet nuget push <dir>/*.nupkg --source https://nuget.pkg.github.com/idun-corp/index.json --api-key <PAT>`
-4. Open the PR. Its CI now restores the published Host; the merge build skips it as a duplicate.
+A local build of an unpublished Host needs the same: pack the Host into a folder and add that folder
+as the `artifacts` source in your user-level NuGet config.
 
 ## Release notes live in `PackageReleaseNotes`
 
