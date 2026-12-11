@@ -45,16 +45,14 @@
     <GeneratePackageOnBuild>true</GeneratePackageOnBuild>
     <!-- Matches the LICENSE file at the repository root; this previously claimed Apache-2.0. -->
     <PackageLicenseExpression>MIT</PackageLicenseExpression>
-    <Version>3.1.9</Version>
+    <Version>3.1.10</Version>
     <!-- Bump to Version only when the Host changed; CI packs it first because AppConfiguration restores it at this version (CLAUDE.md) -->
     <AppConfigurationHostVersion>3.1.9</AppConfigurationHostVersion>
     <FileVersion>$(Version)</FileVersion>
     <AssemblyVersion>$(Version)</AssemblyVersion>
     <PackageReleaseNotes>
-      - AppConfiguration.Host 3.1.9 (was 2.2.2), which AppConfiguration now loads: reads
-        ScriptEnvironmentVariablesConfigurationSource and can exclude workload and managed identity
-        credentials (from nazar-kuzo/azure-functions-worker 2.3.7); dependencies on their latest
-        minor/patch versions.
+      - AspNetCore: an IActionResult function's [ProducesResponseType] body types reach ApiExplorer
+        and Swagger as written, instead of an empty IActionResult schema.
     </PackageReleaseNotes>
   </PropertyGroup>
 

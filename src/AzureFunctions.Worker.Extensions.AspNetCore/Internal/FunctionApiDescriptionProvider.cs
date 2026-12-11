@@ -26,9 +26,12 @@ internal class FunctionApiDescriptionProvider(
 
             if (metadata?.HttpResultDataType != null)
             {
+                var returnType = UnwrapTask(metadata.TargetMethod.ReturnType);
+
                 foreach (var responseType in apiDescription.SupportedResponseTypes)
                 {
-                    if (responseType.Type != null && responseType.Type != metadata.HttpResultDataType)
+                    // only the type inferred from a multi-output return; a [ProducesResponseType] type is meant as written
+                    if (responseType.Type == returnType && returnType != metadata.HttpResultDataType)
                     {
                         responseType.Type = metadata.HttpResultDataType;
                         responseType.ModelMetadata = modelMetadataProvider.GetMetadataForType(metadata.HttpResultDataType);
@@ -52,5 +55,12 @@ internal class FunctionApiDescriptionProvider(
     public void OnProvidersExecuting(ApiDescriptionProviderContext context)
     {
         // this provider wont create api descriptions
+    }
+
+    private static Type UnwrapTask(Type type)
+    {
+        return type.IsGenericType && (type.GetGenericTypeDefinition() == typeof(Task<>) || type.GetGenericTypeDefinition() == typeof(ValueTask<>))
+            ? type.GetGenericArguments()[0]
+            : type;
     }
 }
