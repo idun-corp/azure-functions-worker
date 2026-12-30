@@ -33,11 +33,7 @@ internal sealed class BlobCacheStorage : IDisposable
     private readonly CancellationToken backgroundToken;
     private readonly SemaphoreSlim containerGate = new(1, 1);
 
-#if NET9_0_OR_GREATER
     private readonly Lock expirationLock = new();
-#else
-    private readonly object expirationLock = new();
-#endif
 
     private readonly string namePrefix;
 
